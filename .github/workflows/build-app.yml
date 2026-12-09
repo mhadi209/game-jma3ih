@@ -39,6 +39,7 @@ jobs:
         run: |
           mkdir out
           cp android/app/build/outputs/apk/release/app-release.apk out/taqzeera.apk
+          python3 tools/build_single.py out/taqzeera.html
           zip -r out/taqzeera-web.zip *.html *.js manifest.webmanifest icons
 
       - uses: softprops/action-gh-release@v2
@@ -49,6 +50,7 @@ jobs:
           files: out/*
           body: |
             ## 📲 التحميل
+            - **كمبيوتر:** نزّل `taqzeera.html` ودبل كلك عليه، ينفتح في المتصفح على طول (ويندوز أو ماك).
             - **أندرويد:** نزّل `taqzeera.apk` وافتحه، واسمح بالتثبيت من مصادر غير معروفة إذا طلب منك.
             - **نسخة الويب:** `taqzeera-web.zip` (تفتح من المتصفح).
 

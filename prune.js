@@ -31,7 +31,7 @@
     return near;
   };
   // أسئلة أسهل (الوضع العادي): سين جيم ينزل درجة، والمليون ما يصعب إلا في الآخر
-  window.easyQ = () => (typeof S === 'undefined') || S.easyQ !== false;
+  window.easyQ = () => (typeof S === 'undefined') || S.easyQ === true;
   window.sjPickQ = function (c, l, k) { let L = l; if (easyQ()) L = l === 200 ? 200 : l === 400 ? (k ? 400 : 200) : 400; return draw('sj_' + c + '_' + L, SJ[c][L]); };
   window.milHardFrom = () => easyQ() ? 13 : 10;
 })();

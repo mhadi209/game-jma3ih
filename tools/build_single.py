@@ -1,0 +1,20 @@
+# يجمع اللعبة كلها في ملف HTML واحد ينفتح على أي كمبيوتر (يدبل كلك عليه)
+import re, base64, os, sys
+root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(root, 'out', 'taqzeera.html')
+s = open(os.path.join(root, 'index.html'), encoding='utf-8').read()
+def inline(m):
+    src = m.group(1)
+    p = os.path.join(root, src)
+    if not os.path.exists(p): return m.group(0)
+    code = open(p, encoding='utf-8').read().replace('</script', '<\\/script')
+    return '<script>/* ' + src + ' */\n' + code + '\n</script>'
+s = re.sub(r'<script src="([^"/:]+\.js)"></script>', inline, s)
+s = s.replace('<link rel="manifest" href="manifest.webmanifest">', '')
+svg = open(os.path.join(root, 'icons', 'icon.svg'), 'rb').read()
+s = s.replace('href="icons/icon.svg"', 'href="data:image/svg+xml;base64,' + base64.b64encode(svg).decode() + '"')
+s = re.sub(r'<link rel="apple-touch-icon"[^>]*>', '', s)
+os.makedirs(os.path.dirname(out), exist_ok=True)
+open(out, 'w', encoding='utf-8').write(s)
+left = re.findall(r'<script src="([^"]+)"', s)
+print('ok', out, len(s) // 1024, 'KB', 'external:', left)

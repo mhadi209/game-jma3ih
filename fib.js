@@ -205,7 +205,7 @@ window.__fib = () => ({ F, FIB, fNew, fWrite, fToVote, fVote, fReveal, fNext, is
 // خيار "أسئلة أسهل" في الإعدادات
 window.EASY_UI = () => {
   const box = el('div', 'box'); box.appendChild(el('h2', '', '🧠 صعوبة الأسئلة'));
-  const ch = el('div', 'chips'); [['أسهل 👍', true], ['عادية (أصعب)', false]].forEach(([t, v]) => { const c = el('button', 'chip' + ((S.easyQ !== false) === v ? ' sel' : ''), t); c.onclick = () => { S.easyQ = v; save(); ch.querySelectorAll('.chip').forEach(x => x.classList.remove('sel')); c.classList.add('sel'); }; ch.appendChild(c); });
+  const ch = el('div', 'chips'); [['أسهل 👍', true], ['عادية (أصعب)', false]].forEach(([t, v]) => { const c = el('button', 'chip' + ((S.easyQ === true) === v ? ' sel' : ''), t); c.onclick = () => { S.easyQ = v; save(); ch.querySelectorAll('.chip').forEach(x => x.classList.remove('sel')); c.classList.add('sel'); }; ch.appendChild(c); });
   box.append(ch, el('div', 'sub', 'تأثر على سين جيم ومن سيربح المليون.')); return box;
 };
 renderHome();
